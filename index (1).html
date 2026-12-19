@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnhanceHer – Your LinkedIn Profile Deserves to Be Seen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#3c1b68; --accent:#7b4d88; --lilac:#f8edff; --pink:#ffebff;
+  --bg:#fbf8fc; --border:#ccc3d1; --ink:#1b1b1e; --muted:#4a4550; --soft:#f5f3f7;
+  --green-bg:#d8f5e5; --green-ink:#0f4d32;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Alata',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'Spline Sans Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1152px;margin:0 auto;padding:0 32px}
+section{padding:64px}
+h1,h2,h3.serif{font-family:var(--serif);font-weight:700;color:var(--ink)}
+h2{font-size:40px;line-height:46px;letter-spacing:-.35px}
+p.lead{font-size:17px;line-height:27px;color:var(--muted)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9999px;font-family:var(--sans);font-size:15px;line-height:20px;letter-spacing:.1px;cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--primary);color:#fff;padding:16px 32px;box-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a}
+.btn-primary:hover{background:#4b2680}
+.btn-secondary{background:#fff;color:var(--primary);border-color:var(--border);padding:17px 33px}
+.btn-secondary:hover{background:var(--lilac)}
+.btn-white{background:#fff;color:var(--primary);padding:16px 32px;box-shadow:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a}
+.btn-sm{padding:8px 24px;box-shadow:0 1px 1px #0000000d}
+.btn .icon{width:24px;height:24px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:#fffffff2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;padding:4px;border-radius:14px}
+.brand-mark{width:36px;height:36px;border-radius:50%;background:var(--lilac);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.brand-mark .icon{width:18px;height:18px}
+.brand-name{font-family:var(--serif);font-weight:600;font-size:22px;line-height:28px;color:var(--primary);letter-spacing:-.55px}
+.brand-name em{color:var(--accent);font-style:italic}
+.nav-links{display:flex;gap:32px;font-size:15px;letter-spacing:.1px;color:var(--muted)}
+.nav-links a:first-child{color:var(--ink)}
+.nav-links a:hover{color:var(--primary)}
+
+/* Hero */
+.hero{background:linear-gradient(153deg,#fbf8fc 0%,#f8edffb3 50%,#ffebff80 100%);overflow:hidden}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:center}
+.hero-copy{grid-column:1/span 6;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.hero-art{grid-column:7/span 6;position:relative}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:5px 17px;background:#fff;border:1px solid var(--border);border-radius:9999px;box-shadow:0 1px 1px #0000000d;font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--primary)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;margin-right:4px}
+.hero h1{font-size:52px;line-height:58px;letter-spacing:-.5px}
+.hero-copy .stack{display:flex;flex-direction:column;gap:16px;max-width:673px}
+.cta-pair{display:flex;flex-direction:column;gap:8px;padding-top:4px;width:100%}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.cta-note{font-size:15px;line-height:24px;color:var(--muted)}
+.photo{background:#fff;border:1px solid var(--border);border-radius:28px;padding:1px;overflow:hidden;box-shadow:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a}
+.photo.soft{background:var(--soft);box-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a}
+.photo.lilac{background:var(--lilac);box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a}
+.photo-in{aspect-ratio:4/3;border-radius:27px;overflow:hidden}
+.photo-in img{width:100%;height:100%;object-fit:cover}
+.float{position:absolute;background:#fffffff2;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:20px;padding:17px;box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;max-width:320px}
+.f1{left:-24px;top:-20px;display:flex;flex-direction:column;gap:4px;width:222px}
+.f1 .who{display:flex;gap:8px;align-items:center}
+.f1 .av{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);overflow:hidden;flex:none}
+.f1 .av img{width:100%;height:100%;object-fit:cover}
+.f1 .t1{font-size:15px;line-height:20px;letter-spacing:.1px}
+.f1 .t2{font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--accent)}
+.f1 .score{display:flex;justify-content:space-between;align-items:center;padding-top:4px;font-size:12px;letter-spacing:.4px;color:var(--muted)}
+.f1 .score b{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--primary)}
+.bar{height:8px;border-radius:9999px;background:#e9e7eb;overflow:hidden}
+.bar span{display:block;height:100%;width:80%;background:var(--primary);border-radius:9999px}
+.f2{right:-16px;bottom:-24px;display:flex;gap:8px;align-items:flex-start;width:306px}
+.f2 .ic{width:32px;height:32px;border-radius:50%;background:var(--lilac);display:flex;align-items:center;justify-content:center;color:var(--primary);flex:none}
+.f2 .ic .icon{width:18px;height:18px}
+.f2 .k{font-size:12px;line-height:16px;letter-spacing:.3px;text-transform:uppercase;color:var(--primary)}
+.f2 .v{font-size:15px;line-height:24px;color:var(--muted);margin-top:4px}
+.f3{left:-24px;bottom:24px;background:var(--primary);color:#fff;border:0;border-radius:9999px;padding:8px 16px;display:flex;gap:8px;align-items:center;font-size:12px;line-height:16px;letter-spacing:.4px;backdrop-filter:none}
+.f3 .icon{width:18px;height:18px}
+
+/* Problem */
+.problem{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.problem .art{grid-column:1/span 5}
+.problem .txt{grid-column:6/span 7;display:flex;flex-direction:column;gap:24px}
+.problem .stack{display:flex;flex-direction:column;gap:16px;max-width:673px}
+.phrases{background:#f8edffb3;border:1px solid var(--border);border-radius:20px;padding:25px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:27px;color:var(--primary)}
+.strong{font-size:18px;line-height:24px;color:var(--ink)}
+
+/* Value */
+.value{background:var(--bg)}
+.value .head{max-width:672px;display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--border);border-radius:28px;padding:33px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 1px #0000000d}
+.card .ic{width:48px;height:48px;border-radius:20px;background:var(--lilac);display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.card .ic .icon{width:24px;height:24px}
+.card h3{font-size:22px;line-height:28px;font-weight:400}
+.card p{font-size:15px;line-height:24px;color:var(--muted)}
+
+/* Offer */
+.offer{background:var(--lilac);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.offer-head{max-width:768px;margin:0 auto 32px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.offer-head .lead{max-width:715px}
+.offer-card{grid-column:1/span 6;align-self:start;background:#fff;border:1px solid var(--border);border-radius:28px;padding:33px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:641px;box-shadow:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a}
+.oc-top{display:flex;flex-direction:column;gap:24px}
+.oc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:25px;border-bottom:1px solid var(--border)}
+.oc-head h3{font-family:var(--serif);font-weight:600;font-size:30px;line-height:36px;letter-spacing:-.2px}
+.oc-head p{font-size:15px;line-height:24px;color:var(--muted);margin-top:4px}
+.price{font-family:var(--serif);font-weight:700;font-size:40px;line-height:46px;letter-spacing:-.35px;color:var(--primary);background:var(--lilac);border:1px solid var(--border);border-radius:20px;padding:9px 25px}
+.checks{display:flex;flex-direction:column;gap:16px;list-style:none}
+.checks li{display:flex;gap:8px;font-size:15px;line-height:24px}
+.checks .tick{width:24px;height:24px;border-radius:50%;background:var(--green-bg);color:var(--green-ink);display:flex;align-items:center;justify-content:center;margin-top:2px;flex:none}
+.checks .tick .icon{width:15px;height:15px;stroke-width:3}
+.oc-foot{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.oc-foot .btn{width:100%}
+.oc-foot p{text-align:center;font-size:15px;line-height:24px;color:var(--muted)}
+.report{grid-column:7/span 6;align-self:start;background:#fff;border:1px solid var(--border);border-radius:28px;padding:33px;display:flex;flex-direction:column;gap:24px;box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a}
+.rep-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid var(--border)}
+.rep-head .l{display:flex;gap:8px;align-items:center}
+.rep-head .ic{width:40px;height:40px;border-radius:20px;background:var(--lilac);display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.rep-head .ic .icon{width:24px;height:24px}
+.rep-head .t{font-size:18px;line-height:24px}
+.rep-head .s{font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--muted)}
+.pill{display:inline-block;white-space:nowrap;font-size:12px;line-height:16px;letter-spacing:.4px;padding:5px 17px;border-radius:9999px;background:var(--lilac);border:1px solid var(--border);color:var(--primary)}
+.pill.pink{background:var(--pink);color:var(--accent)}
+.pill.green{background:var(--green-bg);color:var(--green-ink);border-color:transparent;padding:4px 16px}
+.cats{display:flex;flex-direction:column;gap:16px}
+.cat{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:17px}
+.cat .n{font-size:18px;line-height:24px}
+.cat .d{font-size:15px;line-height:24px;color:var(--muted);margin-top:4px}
+
+/* Lead form */
+.lead-form{margin-top:32px;background:#fff;border:1px solid var(--border);border-radius:28px;padding:33px;box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:center;scroll-margin-top:100px}
+.lead-form .intro{grid-column:1/span 5;display:flex;flex-direction:column;gap:12px}
+.lead-form .intro h3{font-family:var(--serif);font-weight:600;font-size:30px;line-height:36px;letter-spacing:-.2px}
+.lead-form .intro p{font-size:15px;line-height:24px;color:var(--muted)}
+form#leadForm{grid-column:6/span 7;display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--primary)}
+.field input{font-family:var(--sans);font-size:15px;line-height:20px;padding:14px 18px;border:1px solid var(--border);border-radius:14px;background:var(--soft);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.field input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px #7b4d8826}
+.field input.invalid{border-color:#b3261e}
+.field .err{font-size:12px;color:#b3261e;min-height:0;display:none}
+.field input.invalid + .err{display:block}
+form#leadForm .btn{width:100%;border:0}
+form#leadForm .btn[disabled]{opacity:.7;cursor:progress;transform:none}
+.msg{display:none;font-size:15px;line-height:24px;padding:14px 18px;border-radius:14px}
+.msg.show{display:block}
+.msg.ok{background:var(--green-bg);color:var(--green-ink)}
+.msg.bad{background:#fde7e7;color:#8c1d18}
+
+/* Why */
+.why{background:#fff}
+.why .txt{grid-column:1/span 7;display:flex;flex-direction:column;gap:24px}
+.why .stack{display:flex;flex-direction:column;gap:16px;max-width:673px}
+.why .art{grid-column:8/span 5}
+
+/* How */
+.how{background:var(--bg);border-top:1px solid var(--border);padding-bottom:64px}
+.how-head{max-width:672px;margin:0 auto 32px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.steps{display:flex;gap:24px}
+.step{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--border);border-radius:28px;padding:33px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 1px #0000000d}
+.step .top{display:flex;align-items:center;gap:16px}
+.step .num{width:40px;height:40px;border-radius:50%;background:var(--lilac);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;font-size:14px;color:var(--primary);flex:none}
+.step .line{flex:1;height:1px;background:var(--border)}
+.step h3{font-size:22px;line-height:28px;font-weight:400}
+.step p{font-size:15px;line-height:24px;color:var(--muted)}
+
+/* Final CTA */
+.final{background:linear-gradient(162deg,#3c1b68 0%,#533480 100%);padding:64px 192px}
+.final .in{max-width:896px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.final h2{color:#fff}
+.final p{font-size:17px;line-height:27px;color:var(--lilac);max-width:715px}
+
+/* Footer */
+footer{background:#fff;border-top:1px solid var(--border);padding:33px 64px 32px}
+.f-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start}
+.f-brand{grid-column:1/span 5;display:flex;flex-direction:column;gap:8px}
+.f-brand .brand-mark{width:32px;height:32px}
+.f-brand .brand-mark .icon{width:16px;height:16px}
+.f-brand p{font-size:15px;line-height:24px;color:var(--muted);max-width:384px}
+.f-nav{grid-column:6/span 5;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px;letter-spacing:.1px;color:var(--muted)}
+.f-nav a:hover{color:var(--primary)}
+.f-soc{grid-column:11/span 2;display:flex;justify-content:flex-end}
+.soc{width:40px;height:40px;border-radius:50%;background:var(--lilac);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.soc .icon{width:18px;height:18px;fill:currentColor;stroke:none}
+.f-bot{margin-top:32px;padding-top:25px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--muted)}
+.f-bot div{display:flex;gap:24px}
+
+/* Tablet */
+@media (max-width:1100px){
+  section{padding:56px 32px}
+  .final{padding:56px 32px}
+  footer{padding:33px 32px 32px}
+  .hero h1{font-size:44px;line-height:50px}
+  h2{font-size:34px;line-height:40px}
+  .hero-copy{grid-column:1/span 7}
+  .hero-art{grid-column:8/span 5}
+  .f1{left:-12px}.f3{left:-12px}.f2{right:-8px}
+}
+@media (max-width:900px){
+  .wrap{padding:0 8px}
+  .nav-links{display:none}
+  .hero-copy,.hero-art,.problem .art,.problem .txt,.why .txt,.why .art,.offer-card,.report,.lead-form .intro,form#leadForm,.f-brand,.f-nav,.f-soc{grid-column:1/-1}
+  .hero-art{margin:32px 0 40px}
+  .f1{left:8px;top:-20px}.f3{left:8px}.f2{right:8px}
+  .problem .art{order:2}
+  .why .art{order:2}
+  .cards2{grid-template-columns:1fr}
+  .steps{flex-direction:column}
+  .offer-card{min-height:0;gap:32px}
+  .f-soc{justify-content:flex-start}
+}
+@media (max-width:600px){
+  section{padding:44px 16px}
+  .final{padding:44px 16px}
+  footer{padding:28px 16px}
+  .wrap{padding:0}
+  .nav{height:68px}
+  header .wrap{padding:0 16px}
+  .brand-name{font-size:19px}
+  .btn-sm{padding:8px 14px;font-size:13px}
+  .hero h1{font-size:34px;line-height:40px}
+  h2{font-size:28px;line-height:34px}
+  p.lead,.final p,.phrases{font-size:16px;line-height:26px}
+  .btn-primary,.btn-secondary,.btn-white{padding-left:20px;padding-right:20px;width:100%}
+  .cta-row{width:100%}
+  .f2{width:auto;max-width:calc(100% - 16px)}
+  .card,.step,.report,.offer-card,.lead-form{padding:24px;border-radius:24px}
+  .oc-head{flex-direction:column}
+  .oc-head h3,.lead-form .intro h3{font-size:25px;line-height:30px}
+  .cat{flex-direction:column;align-items:flex-start}
+  .rep-head{flex-wrap:wrap}
+  .f-bot{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2 3-2s2.500.5 3 2M15 10h3M15 14h3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0012 3z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 5.500L19.500 10 14 12l-2 5.500L10 12 4.500 10 10 8.500z"/><path d="M19 16v4M17 18h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.980 3.500a2.500 2.500 0 11-.01 5 2.500 2.500 0 01.01-5zM3 9.500h4V21H3zM9.500 9.500h3.800v1.600h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6V21h-4v-5c0-1.200 0-2.800-1.700-2.800s-2 1.300-2 2.700V21h-4z"/></symbol>
+</svg>
+
+<!-- 1. Header -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="brand-name">Enhance<em>Her</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#top">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#impact">Our Impact</a>
+      <a href="#analysis">LinkedIn Analysis</a>
+    </nav>
+    <a class="btn btn-primary btn-sm pay-link" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Get My Profile Analysis</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 2. Hero -->
+<section class="hero">
+  <div class="wrap grid12">
+    <div class="hero-copy">
+      <div class="badge"><i></i>Your LinkedIn growth starts here</div>
+      <h1>Your LinkedIn Profile Deserves to Be Seen, Not Just Scrolled Past.</h1>
+      <div class="stack">
+        <p class="lead">You have worked hard to build your business. But does your LinkedIn profile tell the world how valuable you really are?</p>
+        <p class="lead">At EnhanceHer, we help business owners transform their LinkedIn presence into a profile that builds trust, attracts attention, and opens doors to new opportunities.</p>
+      </div>
+      <div class="cta-pair">
+        <div class="cta-row">
+          <a class="btn btn-primary pay-link" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Get My Free Analysis for ₹1 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-secondary" href="#get-audit">Let's Enhance My Profile</a>
+        </div>
+        <p class="cta-note">Your next opportunity might start with one small improvement.</p>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="photo"><div class="photo-in"><img alt="Confident woman entrepreneur working on her laptop in a bright, modern workspace" src="https://www.figma.com/api/mcp/asset/52c4c9cc-0013-4334-ac1e-fd0cf9518045/a7d3d7cb51d10d27.png"></div></div>
+      <div class="float f1">
+        <div class="who">
+          <div class="av"><img alt="Founder profile avatar" src="https://www.figma.com/api/mcp/asset/52c4c9cc-0013-4334-ac1e-fd0cf9518045/0a9ddfac2b36c7fe.png"></div>
+          <div><div class="t1">Profile Clarity</div><div class="t2">Personal Branding Audit</div></div>
+        </div>
+        <div class="score"><span>First Impression</span><b>78 / 100</b></div>
+        <div class="bar"><span></span></div>
+      </div>
+      <div class="float f2">
+        <div class="ic"><svg class="icon"><use href="#i-bulb"/></svg></div>
+        <div><div class="k">Headline Suggestion</div><div class="v">Clarify who you help and the value your business brings at a glance.</div></div>
+      </div>
+      <div class="float f3"><svg class="icon"><use href="#i-spark"/></svg>Your Profile. Your Story. Your Growth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Problem awareness -->
+<section class="problem" id="about">
+  <div class="wrap grid12">
+    <div class="art"><div class="photo soft"><div class="photo-in"><img alt="Woman business owner reflecting over notes and laptop at her desk" src="https://www.figma.com/api/mcp/asset/52c4c9cc-0013-4334-ac1e-fd0cf9518045/50a98e277f016da2.png"></div></div></div>
+    <div class="txt">
+      <h2>Your Business Is Growing. Is Your LinkedIn Growing With It?</h2>
+      <div class="stack">
+        <p class="lead">You have built your business with passion, effort, and countless hours of hard work. But sometimes, your online presence doesn't reflect the person you've become.</p>
+        <div class="phrases">
+          <div>Maybe your headline doesn't explain what you do.</div>
+          <div>Maybe your profile doesn't highlight your strengths.</div>
+          <div>Maybe you're doing great work, but your LinkedIn presence isn't showing it.</div>
+        </div>
+        <p class="lead">The opportunities are out there. The connections are out there. The people who need your expertise are out there.</p>
+        <p class="strong">You just need a LinkedIn profile that tells your story the right way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Value & achievement -->
+<section class="value" id="impact">
+  <div class="wrap">
+    <div class="head">
+      <h2>Every Profile Has a Story. We Help Yours Stand Out.</h2>
+      <p class="lead">A strong LinkedIn presence is not just about followers, likes, or connections. It's about making the right people understand who you are, what you do, and why they should trust you.</p>
+    </div>
+    <div class="cards2">
+      <article class="card"><div class="ic"><svg class="icon"><use href="#i-user"/></svg></div><h3>Stronger Personal Branding</h3><p>Helping business owners communicate their expertise and build a memorable professional identity.</p></article>
+      <article class="card"><div class="ic"><svg class="icon"><use href="#i-eye"/></svg></div><h3>Better Profile Visibility</h3><p>Making profiles clearer, more professional, and more appealing to the right audience.</p></article>
+      <article class="card"><div class="ic"><svg class="icon"><use href="#i-trend"/></svg></div><h3>More Growth Opportunities</h3><p>Helping business owners create a LinkedIn presence that supports meaningful business connections.</p></article>
+      <article class="card"><div class="ic"><svg class="icon"><use href="#i-id"/></svg></div><h3>Real Professional Identity</h3><p>Turning your profile into a reflection of your experience, passion, and business value.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ₹1 offer -->
+<section class="offer" id="analysis">
+  <div class="wrap">
+    <div class="offer-head">
+      <div class="badge">Just ₹1 to get started</div>
+      <h2>What If One Rupee Could Help You See Your LinkedIn Profile Differently?</h2>
+      <p class="lead">You spend time building your business, connecting with people, and creating opportunities. But when someone visits your LinkedIn profile, do they see the professional you truly are? Let's find out.</p>
+    </div>
+    <div class="grid12" style="align-items:start">
+      <article class="offer-card">
+        <div class="oc-top">
+          <div class="oc-head">
+            <div>
+              <h3>LinkedIn Profile Analysis</h3>
+              <p>Understand your profile. Discover opportunities. Start improving.</p>
+            </div>
+            <div class="price">₹1</div>
+          </div>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>A review of your LinkedIn profile.</li>
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Insights into what is working and what needs improvement.</li>
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Suggestions to strengthen your headline and profile presentation.</li>
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Opportunities to improve your personal branding.</li>
+            <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Actionable recommendations to help you make a better first impression.</li>
+          </ul>
+        </div>
+        <div class="oc-foot">
+          <a class="btn btn-primary pay-link" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Get My LinkedIn Analysis for ₹1 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <p>One small step. A clearer picture of your professional presence.</p>
+        </div>
+      </article>
+
+      <article class="report">
+        <div class="rep-head">
+          <div class="l">
+            <div class="ic"><svg class="icon"><use href="#i-chart"/></svg></div>
+            <div><div class="t">Sample Profile Audit Report</div><div class="s">Structured review across 5 core areas</div></div>
+          </div>
+          <span class="pill">Preview</span>
+        </div>
+        <div class="cats">
+          <div class="cat"><div><div class="n">Profile Headline</div><div class="d">Clarity of role, audience, and expertise</div></div><span class="pill pink">Needs Clarity</span></div>
+          <div class="cat"><div><div class="n">About Section</div><div class="d">Storytelling structure and founder credibility</div></div><span class="pill">Refine Story</span></div>
+          <div class="cat"><div><div class="n">Profile Presentation</div><div class="d">Banner visual, headshot, and featured links</div></div><span class="pill green">Strong</span></div>
+          <div class="cat"><div><div class="n">Personal Branding</div><div class="d">Consistency of voice across experience &amp; bio</div></div><span class="pill">Opportunity</span></div>
+          <div class="cat"><div><div class="n">Improvement Opportunities</div><div class="d">Prioritized, practical next steps for your profile</div></div><span class="pill">Included</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Lead form (3 fields only) -->
+    <div class="lead-form" id="get-audit">
+      <div class="intro">
+        <span class="badge" style="align-self:flex-start">Let's Enhance My Profile</span>
+        <h3>Share your details and we'll reach out.</h3>
+        <p>Tell us how to reach you and we'll help you take the first step towards a stronger LinkedIn presence.</p>
+      </div>
+      <form id="leadForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name">
+          <span class="err">Please enter your name.</span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+          <span class="err">Please enter a valid email address.</span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel">
+          <span class="err">Please enter a valid phone number.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Submit <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="msg ok" id="okMsg" role="status">Thank you! We've received your details and will be in touch soon.</div>
+        <div class="msg bad" id="errMsg" role="alert">Something went wrong. Please try again.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Why EnhanceHer -->
+<section class="why">
+  <div class="wrap grid12">
+    <div class="txt">
+      <h2>Your Story Matters. Your Visibility Matters. You Matter.</h2>
+      <div class="stack">
+        <p class="lead">EnhanceHer is here to help you bridge the gap between the professional you are and the professional the world sees.</p>
+        <p class="lead">We don't believe in making you look like someone else. We believe in helping you present the best version of who you already are.</p>
+        <p class="strong" style="color:var(--primary)">Your experience deserves recognition. Your expertise deserves visibility. Your business deserves a professional presence that reflects its true value.</p>
+      </div>
+    </div>
+    <div class="art"><div class="photo lilac"><div class="photo-in"><img alt="Smiling woman founder in a bright modern workspace" src="https://www.figma.com/api/mcp/asset/52c4c9cc-0013-4334-ac1e-fd0cf9518045/440e08a8ba58d8cc.png"></div></div></div>
+  </div>
+</section>
+
+<!-- 7. How it works -->
+<section class="how">
+  <div class="wrap">
+    <div class="how-head">
+      <h2>How It Works</h2>
+      <p class="lead">Three simple steps to a clearer, more confident LinkedIn presence.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="top"><span class="num">1</span><span class="line"></span></div><h3>Share Your LinkedIn Profile</h3><p>Tell us where to find your profile so we can understand your current professional presence.</p></article>
+      <article class="step"><div class="top"><span class="num">2</span><span class="line"></span></div><h3>Get Your Profile Analysis</h3><p>Discover what's working, what needs improvement, and where your profile has growth opportunities.</p></article>
+      <article class="step"><div class="top"><span class="num">3</span></div><h3>Start Enhancing Your Presence</h3><p>Use practical insights and recommendations to make your LinkedIn profile stronger and more professional.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Final CTA -->
+<section class="final">
+  <div class="in">
+    <h2>Your Next Big Opportunity Could Begin With Your LinkedIn Profile.</h2>
+    <p>Don't let an incomplete profile speak for you. Take one small step towards a stronger professional presence today. Start with a simple profile analysis. Discover what's missing. Understand what you can improve.</p>
+    <a class="btn btn-white pay-link" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Get My LinkedIn Analysis for ₹1 <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. Footer -->
+<footer>
+  <div class="wrap" style="padding:0">
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="brand" href="#top" style="padding:0">
+          <span class="brand-mark"><svg class="icon"><use href="#i-spark"/></svg></span>
+          <span class="brand-name">Enhance<em>Her</em></span>
+        </a>
+        <p>Helping your professional story get the visibility it deserves.</p>
+      </div>
+      <nav class="f-nav" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#analysis">LinkedIn Analysis</a>
+        <a href="#get-audit">Contact Us</a>
+      </nav>
+      <div class="f-soc"><a class="soc" href="#" aria-label="EnhanceHer on LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 EnhanceHer. All rights reserved.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycby2IddXAcAPGP02a5-IOVx-yIdE3ota60Tlz4j2MR3ZxsR6J7M-l3ljq0AahiQ9V_CJkA/exec";
+
+  var form = document.getElementById("leadForm");
+  var btn = document.getElementById("submitBtn");
+  var okMsg = document.getElementById("okMsg");
+  var errMsg = document.getElementById("errMsg");
+  var fields = {
+    name: document.getElementById("name"),
+    email: document.getElementById("email"),
+    phone: document.getElementById("phone")
+  };
+
+  function showSuccess() {
+    errMsg.classList.remove("show");
+    okMsg.classList.add("show");
+    form.reset();
+    btn.disabled = false;
+  }
+
+  function showError() {
+    okMsg.classList.remove("show");
+    errMsg.classList.add("show");
+    btn.disabled = false;
+  }
+
+  function validate() {
+    var ok = true;
+    var name = fields.name.value.trim();
+    var email = fields.email.value.trim();
+    var phone = fields.phone.value.trim();
+    fields.name.classList.toggle("invalid", !name);
+    fields.email.classList.toggle("invalid", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    fields.phone.classList.toggle("invalid", phone.replace(/\D/g, "").length < 7);
+    ok = name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && phone.replace(/\D/g, "").length >= 7;
+    return !!ok;
+  }
+
+  ["name", "email", "phone"].forEach(function (k) {
+    fields[k].addEventListener("input", function () { fields[k].classList.remove("invalid"); });
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    okMsg.classList.remove("show");
+    errMsg.classList.remove("show");
+    if (!validate()) return;
+
+    var name = fields.name.value.trim();
+    var email = fields.email.value.trim();
+    var phone = fields.phone.value.trim();
+
+    btn.disabled = true;
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function () { showSuccess(); })
+      .catch(function () { showError(); });
+  });
+})();
+</script>
+</body>
+</html>
